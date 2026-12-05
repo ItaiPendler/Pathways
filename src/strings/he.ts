@@ -146,8 +146,6 @@ export const he = {
     leaveText: 'השינויים שעשיתם לא יישמרו.',
     leaveConfirm: 'כן, לצאת',
     leaveStay: 'להישאר',
-    more: 'עוד אפשרויות',
-    detailsTitle: 'פרטים',
     editCompany: 'עריכת פרטי החברה',
     editLine: 'עריכת פרטי המספר',
     detailsSave: 'שמירת הפרטים',

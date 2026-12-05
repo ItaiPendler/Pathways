@@ -1,13 +1,11 @@
-import React, { useEffect, useMemo, useState } from 'react';
+﻿import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Button } from '../components/Button';
-import CompanyDetailsSheet from '../components/CompanyDetailsSheet';
 import ConfirmDeleteDialog from '../components/ConfirmDeleteDialog';
 import { MoreIcon } from '../components/icons';
 import Keypad from '../components/Keypad';
 import LineDetailsSheet from '../components/LineDetailsSheet';
-import { BottomSheet, Dialog } from '../components/Overlays';
-import detailsStyles from '../components/DetailsSheet.module.css';
+import { Dialog } from '../components/Overlays';
 import OptionSheet from '../components/OptionSheet';
 import PathTrail from '../components/PathTrail';
 import ScreenHeader from '../components/ScreenHeader';
@@ -63,7 +61,7 @@ const EditorScreen: React.FC<{ company: Company; line: PhoneLine }> = ({ company
   const [saveFailed, setSaveFailed] = useState(false);
   // Company and number details can be saved from here, so the header follows the latest copy.
   const [info, setInfo] = useState(company);
-  const [panel, setPanel] = useState<'menu' | 'company' | 'line' | null>(null);
+  const [panel, setPanel] = useState<'line' | null>(null);
   const currentLine = info.lines.find((candidate) => candidate.id === line.id);
 
   const saved = useMemo(() => normalizeTree(line.tree), [line.tree]);
@@ -216,8 +214,8 @@ const EditorScreen: React.FC<{ company: Company; line: PhoneLine }> = ({ company
         <button
           type="button"
           className={styles.iconAction}
-          aria-label={he.editor.more}
-          onClick={() => setPanel('menu')}
+          aria-label={he.editor.editLine}
+          onClick={() => setPanel('line')}
         >
           <MoreIcon />
         </button>
@@ -276,26 +274,6 @@ const EditorScreen: React.FC<{ company: Company; line: PhoneLine }> = ({ company
           childCount={childCount}
           onConfirm={confirmDialog}
           onCancel={() => setConfirm(null)}
-        />
-      )}
-      <BottomSheet open={panel === 'menu'} title={he.editor.detailsTitle} onClose={() => setPanel(null)}>
-        <div className={detailsStyles.menu}>
-          <Button variant="outline" onClick={() => setPanel('company')}>
-            {he.editor.editCompany}
-          </Button>
-          <Button variant="outline" onClick={() => setPanel('line')}>
-            {he.editor.editLine}
-          </Button>
-        </div>
-      </BottomSheet>
-      {panel === 'company' && (
-        <CompanyDetailsSheet
-          company={info}
-          onSaved={(updated) => {
-            setInfo(updated);
-            setPanel(null);
-          }}
-          onClose={() => setPanel(null)}
         />
       )}
       {panel === 'line' && currentLine && (

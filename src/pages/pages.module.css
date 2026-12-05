@@ -200,3 +200,7 @@
   justify-content: center;
   margin-top: auto;
 }
+
+.pushEnd {
+  margin-inline-start: auto;
+}

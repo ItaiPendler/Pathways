@@ -1,16 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import CompanyBadge from '../components/CompanyBadge';
+import CompanyDetailsSheet from '../components/CompanyDetailsSheet';
 import { LinkButton } from '../components/Button';
-import { ChevronIcon, PlusIcon } from '../components/icons';
+import { ChevronIcon, MoreIcon, PlusIcon } from '../components/icons';
 import ScreenHeader from '../components/ScreenHeader';
 import { he } from '../strings/he';
 import type { Company } from '../types';
 import CompanyGate from './CompanyGate';
 import styles from './pages.module.css';
 
-const ChooseNumber: React.FC<{ company: Company }> = ({ company }) => {
+const ChooseNumber: React.FC<{ company: Company }> = ({ company: loaded }) => {
   const navigate = useNavigate();
+  const [company, setCompany] = useState(loaded);
+  const [editing, setEditing] = useState(false);
 
   // replace: so that going back from the menu returns home, not to this skipped screen.
   if (company.lines.length === 1) {
@@ -23,6 +26,9 @@ const ChooseNumber: React.FC<{ company: Company }> = ({ company }) => {
       <div className={styles.companyRow}>
         <CompanyBadge icon={company.icon} />
         <p className={styles.companyName}>{company.name}</p>
+        <button type="button" className={`${styles.iconAction} ${styles.pushEnd}`} aria-label={he.editor.editCompany} onClick={() => setEditing(true)}>
+          <MoreIcon />
+        </button>
       </div>
       <h1 className={styles.title}>{he.chooseNumber.title}</h1>
       <ul className={styles.lineList}>
@@ -46,6 +52,16 @@ const ChooseNumber: React.FC<{ company: Company }> = ({ company }) => {
         </LinkButton>
         <PlusIcon />
       </div>
+      {editing && (
+        <CompanyDetailsSheet
+          company={company}
+          onSaved={(updated) => {
+            setCompany(updated);
+            setEditing(false);
+          }}
+          onClose={() => setEditing(false)}
+        />
+      )}
     </div>
   );
 };
