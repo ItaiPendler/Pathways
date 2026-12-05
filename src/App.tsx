@@ -1,8 +1,5 @@
 import React, { useEffect } from 'react';
 import { Route, Routes } from 'react-router-dom';
-import CompaniesListPage from './dev/CompaniesListPage';
-import ComponentsPage from './dev/ComponentsPage';
-import SeedPage from './dev/SeedPage';
 import { ensureAnonymousUser } from './firebase';
 import AboutPage from './pages/AboutPage';
 import AddNumberPage from './pages/AddNumberPage';
@@ -27,9 +24,6 @@ const App: React.FC = () => {
       <Route path="/c/:companyId/new-number" element={<AddNumberPage />} />
       <Route path="/c/:companyId/:lineId/edit" element={<EditorPage />} />
       <Route path="/c/:companyId/:lineId" element={<MenuPage />} />
-      {import.meta.env.DEV && <Route path="/dev/seed" element={<SeedPage />} />}
-      {import.meta.env.DEV && <Route path="/dev/components" element={<ComponentsPage />} />}
-      {import.meta.env.DEV && <Route path="/dev/companies" element={<CompaniesListPage />} />}
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
