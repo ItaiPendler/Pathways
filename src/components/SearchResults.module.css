@@ -82,6 +82,12 @@
   font-weight: 800;
 }
 
+.note {
+  color: var(--color-text-secondary);
+  font: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
 .where {
   display: flex;
   flex-wrap: wrap;

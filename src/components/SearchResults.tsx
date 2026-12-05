@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { getMatchRanges, SearchGroup, SearchResult } from '../lib/search';
+import { getMatchRanges, matchesQuery, SearchGroup, SearchResult } from '../lib/search';
 import { pathSearch } from '../lib/path';
 import { he } from '../strings/he';
 import { ArrowPathIcon, ChevronIcon } from './icons';
@@ -38,6 +38,11 @@ const ResultRow: React.FC<{ result: SearchResult; companyId: string; query: stri
         <span className={styles.label}>
           <Highlight text={result.node.label} query={query} />
         </span>
+        {result.node.note && matchesQuery(result.node.note, query) && (
+          <span className={styles.note}>
+            <Highlight text={result.node.note} query={query} />
+          </span>
+        )}
         <span className={styles.where}>
           <span className={styles.chips} aria-hidden="true">
             {result.path.map((key, index) => (
