@@ -477,7 +477,7 @@ Write rules that enforce at least:
   - Delete: **not allowed** (admins delete through the Firebase console).
   - Basic field checks: `name` is a non-empty string within `COMPANY_NAME_MAX`; `lines` has at most `MAX_LINES_PER_COMPANY` items.
 
-Firestore rules can't check inside nested lists, so "a menu can't be emptied" and the tree limits are enforced in the client (section 4.3), with backups (7.4) as the safety net.
+Firestore rules can't check inside nested lists, so "a menu can't be emptied" and the tree limits are enforced in the client (section 4.3), with the rules as the safety net (7.4).
 
 Test the rules by hand against the development Firebase project (try each allowed and blocked write once). No emulator.
 
@@ -486,13 +486,9 @@ Test the rules by hand against the development Firebase project (try each allowe
 - Turn on **Firebase App Check** (reCAPTCHA Enterprise or v3 for web) and enforce it for Firestore, so only the real app can write.
 - Keep client-side validation (section 4.3) as the first line of defense. Rules are the backstop.
 
-### 7.4 Backups (setup, not code)
+### 7.4 Backups (decided: none)
 
-Until in-app edit history exists, backups are how bad edits get undone:
-
-- Turn on **Firestore point-in-time recovery** (lets an admin read data as it was at any moment in the last 7 days).
-- Set up **scheduled Firestore backups** (e.g. daily, kept for a few weeks).
-- Write a short note in the README on how to restore a single company from a backup.
+Backups and point-in-time recovery cost money, so the project doesn't use them. Bad edits are fixed by hand in the Firebase console (see the README). The rules and client checks are the only safety net, so keep them strict.
 
 ---
 
