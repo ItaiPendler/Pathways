@@ -13,7 +13,11 @@ const Highlight: React.FC<{ text: string; query: string }> = ({ text, query }) =
   let cursor = 0;
   getMatchRanges(text, query).forEach(([start, end]) => {
     if (start > cursor) parts.push(text.slice(cursor, start));
-    parts.push(<strong key={start}>{text.slice(start, end)}</strong>);
+    parts.push(
+      <mark key={start} className={styles.match}>
+        {text.slice(start, end)}
+      </mark>,
+    );
     cursor = end;
   });
   if (cursor < text.length) parts.push(text.slice(cursor));

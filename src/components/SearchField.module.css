@@ -9,8 +9,10 @@
 }
 
 .field:focus-within {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 2px;
+  box-shadow:
+    0 0 0 1.5px var(--color-ink),
+    0 0 0 5.5px var(--color-path);
+  outline: none;
 }
 
 .icon {

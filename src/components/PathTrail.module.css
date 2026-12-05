@@ -15,7 +15,7 @@
   height: var(--space-6);
   padding-inline: var(--space-1);
   border-radius: var(--radius-chip);
-  background: var(--color-ink);
-  color: var(--color-page);
+  background: var(--color-path);
+  color: var(--color-ink);
   font: var(--text-small-strong);
 }

@@ -33,8 +33,9 @@
 }
 
 .input:focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 2px;
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 4px var(--color-path);
+  outline: none;
 }
 
 .invalid {

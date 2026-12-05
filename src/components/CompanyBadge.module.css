@@ -5,7 +5,7 @@
   justify-content: center;
   width: 56px;
   height: 56px;
-  background: var(--color-surface);
+  background: var(--color-path);
   border-radius: var(--radius-field);
 }
 

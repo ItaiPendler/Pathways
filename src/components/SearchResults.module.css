@@ -108,6 +108,12 @@
   height: var(--space-6);
 }
 
+.match {
+  background: var(--color-path);
+  color: inherit;
+  font-weight: 700;
+}
+
 .footer {
   display: flex;
   flex-direction: column;
