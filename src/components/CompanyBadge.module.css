@@ -1,0 +1,15 @@
+.badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background: var(--color-surface);
+  border-radius: var(--radius-field);
+}
+
+.badge svg {
+  width: var(--space-6);
+  height: var(--space-6);
+}

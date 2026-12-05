@@ -24,7 +24,9 @@ const CompaniesListPage: React.FC = () => {
       <h1>Dev: companies</h1>
       {companies.map((company) => (
         <section key={company.id}>
-          <h2>{company.name}</h2>
+          <h2>
+            <Link to={`/c/${company.id}`}>{company.name}</Link>
+          </h2>
           <ul>
             {company.lines.map((line) => (
               <li key={line.id}>

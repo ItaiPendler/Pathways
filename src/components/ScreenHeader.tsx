@@ -4,7 +4,7 @@ import { BackIcon, CloseIcon } from './icons';
 import styles from './ScreenHeader.module.css';
 
 interface ScreenHeaderProps {
-  title: React.ReactNode;
+  title?: React.ReactNode;
   subtitle?: React.ReactNode;
   onBack?: () => void;
   onClose?: () => void;
@@ -30,7 +30,7 @@ const ScreenHeader: React.FC<ScreenHeaderProps> = ({
       <span />
     )}
     <div className={styles.center}>
-      <h2 className={styles.title}>{title}</h2>
+      {title && <h2 className={styles.title}>{title}</h2>}
       {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
     </div>
     {onClose ? (

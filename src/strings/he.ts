@@ -56,4 +56,8 @@ export const he = {
     add: 'הוספת חברה',
   },
   retry: 'נסו שוב',
+  chooseNumber: {
+    title: 'לאיזה מספר?',
+    addNumber: 'הוספת מספר לחברה',
+  },
 } as const;
