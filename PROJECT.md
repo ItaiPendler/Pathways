@@ -483,7 +483,7 @@ Test the rules by hand against the development Firebase project (try each allowe
 
 ### 7.3 Abuse protection
 
-- Turn on **Firebase App Check** (reCAPTCHA Enterprise or v3 for web) and enforce it for Firestore, so only the real app can write.
+- **Firebase App Check: decided to skip for now** (classic reCAPTCHA v3 is closed to new registrations and Enterprise may need billing). The client code is ready but off. See the README to turn it on later.
 - Keep client-side validation (section 4.3) as the first line of defense. Rules are the backstop.
 
 ### 7.4 Backups (decided: none)

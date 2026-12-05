@@ -23,4 +23,4 @@ One-time setup:
 
 ## App Check
 
-Set `VITE_RECAPTCHA_SITE_KEY` in `.env` to a reCAPTCHA v3 site key. When it is set, the app sends App Check tokens. In development a debug token is printed in the browser console; register it under Firebase console > App Check > Apps > Manage debug tokens.
+Not enabled: classic reCAPTCHA v3 can't be registered any more, and the Enterprise option may need a billing account. The client code is ready (`src/firebase/index.ts`) but stays off while `VITE_RECAPTCHA_SITE_KEY` is unset. To turn it on later, use reCAPTCHA Enterprise with `ReCaptchaEnterpriseProvider`, register the key in Firebase console > App Check, test, then enforce for Firestore.
