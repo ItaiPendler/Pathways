@@ -74,6 +74,59 @@ export const createCompany = async (
   return { companyId: ref.id, lineId: line.id };
 };
 
+export interface CompanyDetails {
+  name: string;
+  nameEn: string;
+  icon: CompanyIcon;
+}
+
+const readCompany = async (companyId: string): Promise<Company> => {
+  const current = await getCompany(companyId);
+  if (!current) throw new Error('Company not found');
+  return current;
+};
+
+// Changes only the company's own details; its numbers and menus stay as they are now.
+export const updateCompanyDetails = async (
+  companyId: string,
+  details: CompanyDetails
+): Promise<Company> => {
+  const { nameEn: oldNameEn, ...current } = await readCompany(companyId);
+  const nameEn = details.nameEn.trim();
+  return saveCompany({
+    ...current,
+    name: details.name.trim(),
+    ...(nameEn ? { nameEn } : {}),
+    icon: details.icon,
+  });
+};
+
+// Changes only one number's phone and label; its menu stays as it is now.
+export const updateLineDetails = async (
+  companyId: string,
+  lineId: string,
+  input: NewLineInput
+): Promise<Company> => {
+  const current = await readCompany(companyId);
+  const line = current.lines.find((candidate) => candidate.id === lineId);
+  if (!line) throw new Error('Number not found');
+  const others = current.lines.filter((candidate) => candidate.id !== lineId);
+  if (isDuplicatePhoneNumber(input.phoneNumber, others)) throw new Error('Duplicate number');
+  return saveCompany({
+    ...current,
+    lines: current.lines.map((candidate) =>
+      candidate.id === lineId
+        ? {
+            ...candidate,
+            label: input.label.trim(),
+            phoneNumber: input.phoneNumber.trim(),
+            updatedAt: Timestamp.now(),
+          }
+        : candidate
+    ),
+  });
+};
+
 // Reads the latest copy first and replaces only this number's menu, so other edits aren't lost.
 export const saveLineTree = async (
   companyId: string,

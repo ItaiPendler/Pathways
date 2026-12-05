@@ -72,6 +72,12 @@ export const ChevronIcon: React.FC<IconProps> = (props) => (
   </Svg>
 );
 
+export const MoreIcon: React.FC<IconProps> = (props) => (
+  <Svg {...props}>
+    <path d="M12 5h.01M12 12h.01M12 19h.01" />
+  </Svg>
+);
+
 export const InfoIcon: React.FC<IconProps> = (props) => (
   <Svg {...props}>
     <circle cx="12" cy="12" r="9" />
