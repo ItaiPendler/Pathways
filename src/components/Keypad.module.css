@@ -1,0 +1,104 @@
+.grid {
+  direction: ltr;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--keypad-gap);
+}
+
+.key {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-width: 0;
+  min-height: var(--key-height);
+  padding: var(--space-2);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-family);
+  cursor: pointer;
+}
+
+.key:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.digit {
+  font: var(--text-keypad-digit);
+}
+
+.label {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  font: var(--text-small);
+  text-align: center;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.unused {
+  border-style: dashed;
+  border-color: var(--color-line);
+  background: transparent;
+}
+
+.unused .digit {
+  color: var(--color-line);
+}
+
+.addable .digit {
+  color: var(--color-text-secondary);
+}
+
+.unused:disabled {
+  cursor: default;
+}
+
+.agent {
+  background: var(--color-ink);
+  color: var(--color-page);
+}
+
+.changed {
+  border-color: var(--color-ink);
+}
+
+.invalid {
+  border-color: var(--color-danger);
+  background: var(--color-danger-bg);
+}
+
+.icon {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-end: var(--space-2);
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+.iconStart {
+  inset-inline-end: auto;
+  inset-inline-start: var(--space-2);
+}
+
+.plus {
+  position: static;
+  color: var(--color-text-secondary);
+}
+
+.tag {
+  position: absolute;
+  inset-block-start: var(--space-1);
+  inset-inline-end: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-page);
+  font: var(--text-small-strong);
+}

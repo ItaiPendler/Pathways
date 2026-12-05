@@ -1,0 +1,115 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  background: color-mix(in srgb, var(--color-ink) 45%, transparent);
+}
+
+.sheetLayout {
+  align-items: flex-end;
+}
+
+.dialogLayout {
+  align-items: center;
+  padding: var(--screen-padding-inline);
+}
+
+.panel {
+  width: 100%;
+  max-width: var(--app-max-width);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: var(--space-6);
+  background: var(--color-page);
+  color: var(--color-ink);
+}
+
+.panel:focus {
+  outline: none;
+}
+
+.sheet {
+  padding-block-start: var(--space-3);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+}
+
+.dialog {
+  border-radius: var(--radius-sheet);
+}
+
+.handle {
+  width: var(--space-6);
+  height: var(--space-1);
+  margin: 0 auto var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-line);
+}
+
+.sheetHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-end: var(--space-4);
+}
+
+.headingGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.headingText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.closeButton {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target-min);
+  height: var(--tap-target-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.closeButton:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.title {
+  margin: 0;
+  font: var(--text-sheet-title);
+}
+
+.iconCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target-min);
+  height: var(--tap-target-min);
+  margin-block-end: var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.dialog .title {
+  margin-block-end: var(--space-3);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
