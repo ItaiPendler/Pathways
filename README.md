@@ -6,20 +6,20 @@ Well no longer!
 with Pathways, you can check exactly which numbers you need to press to get to where YOU want to go!
 
 
-## Backups and restoring a company
+## Backups
 
-Bad edits are undone from Firestore backups. Both are set up once in the Firebase console (Firestore Database):
+There are no Firestore backups or point-in-time recovery: they cost money, so the project runs without them. A bad edit can't be rolled back automatically. The safety nets are the security rules (no deletes, versions must increase, numbers can't be removed) and the client checks that stop a menu from being wiped. If a company is damaged, fix it by hand in the Firebase console (Firestore Database > companies/<companyId>), and raise ersion above its current value.
 
-- **Point-in-time recovery** is on, so data can be read as it was at any moment in the last 7 days.
-- **Scheduled backups** run daily and are kept for a few weeks.
+## Deploying to GitHub Pages
 
-To restore a single company:
+The site is published at https://itaipendler.github.io/Pathways/ by `.github/workflows/deploy.yml` on every push to `main`.
 
-1. Open the backup (or use point-in-time recovery to read the data at a time before the bad edit), and find the document `companies/<companyId>`.
-2. Restore the backup into a new, temporary database (Firestore Database > Backups > Restore), or export the document at that time.
-3. Copy the good `lines` (and any other fields) of that one document.
-4. In the live database, open `companies/<companyId>` in the console and paste them over the bad data. Set `version` higher than its current value, so the rules and clients accept it.
-5. Delete the temporary database.
+One-time setup:
+
+1. Repo Settings > Pages > Source: **GitHub Actions**.
+2. Repo Settings > Secrets and variables > Actions > **Variables**: add every `VITE_*` value from `.env` (the Firebase config and `VITE_RECAPTCHA_SITE_KEY`). They are public in the built app by design.
+3. Firebase console > Authentication > Settings > Authorized domains: add `itaipendler.github.io`.
+4. reCAPTCHA admin: add `itaipendler.github.io` to the site's domains.
 
 ## App Check
 
