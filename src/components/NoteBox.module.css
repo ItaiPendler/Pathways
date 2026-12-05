@@ -1,0 +1,20 @@
+.box {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border-radius: var(--radius-field);
+}
+
+.icon {
+  flex: none;
+  width: var(--space-6);
+  height: var(--space-6);
+}
+
+.text {
+  margin: 0;
+  font: var(--text-secondary);
+  color: var(--color-text-secondary);
+}
