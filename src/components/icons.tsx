@@ -78,6 +78,13 @@ export const MoreIcon: React.FC<IconProps> = (props) => (
   </Svg>
 );
 
+export const PencilIcon: React.FC<IconProps> = (props) => (
+  <Svg {...props}>
+    <path d="M4 20h4L19 9l-4-4L4 16v4z" />
+    <path d="M13.5 6.5l4 4" />
+  </Svg>
+);
+
 export const InfoIcon: React.FC<IconProps> = (props) => (
   <Svg {...props}>
     <circle cx="12" cy="12" r="9" />

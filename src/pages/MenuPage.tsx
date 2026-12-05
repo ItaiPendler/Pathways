@@ -39,7 +39,7 @@ const useLineUrls = ({ company, line }: ScreenProps) => {
     level: (keys: readonly string[]) => `${base}${pathSearch(keys)}`,
     edit: (keys: readonly string[]) => `${base}/edit${pathSearch(keys)}`,
     // A company with one number skips the "choose a number" screen, so back goes home.
-    exit: company.lines.length === 1 ? '/' : `/c/${company.id}`,
+    exit: `/c/${company.id}`,
   };
 };
 

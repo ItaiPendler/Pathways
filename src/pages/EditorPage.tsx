@@ -2,9 +2,7 @@
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Button } from '../components/Button';
 import ConfirmDeleteDialog from '../components/ConfirmDeleteDialog';
-import { MoreIcon } from '../components/icons';
 import Keypad from '../components/Keypad';
-import LineDetailsSheet from '../components/LineDetailsSheet';
 import { Dialog } from '../components/Overlays';
 import OptionSheet from '../components/OptionSheet';
 import PathTrail from '../components/PathTrail';
@@ -60,9 +58,6 @@ const EditorScreen: React.FC<{ company: Company; line: PhoneLine }> = ({ company
   const [saving, setSaving] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
   // Company and number details can be saved from here, so the header follows the latest copy.
-  const [info, setInfo] = useState(company);
-  const [panel, setPanel] = useState<'line' | null>(null);
-  const currentLine = info.lines.find((candidate) => candidate.id === line.id);
 
   const saved = useMemo(() => normalizeTree(line.tree), [line.tree]);
   const normalized = useMemo(() => normalizeTree(tree), [tree]);
@@ -203,23 +198,13 @@ const EditorScreen: React.FC<{ company: Company; line: PhoneLine }> = ({ company
         title={he.editor.header}
         subtitle={
           <>
-            {info.name} · {currentLine?.label ?? line.label}
+            {company.name} · {line.label}
           </>
         }
         onBack={atTop ? undefined : () => navigate(editUrl(keys.slice(0, -1)))}
         onClose={requestExit}
       />
-      <div className={styles.hintRow}>
-        <p className={styles.eyebrow}>{he.editor.hint}</p>
-        <button
-          type="button"
-          className={styles.iconAction}
-          aria-label={he.editor.editLine}
-          onClick={() => setPanel('line')}
-        >
-          <MoreIcon />
-        </button>
-      </div>
+      <p className={styles.eyebrow}>{he.editor.hint}</p>
       {!atTop && <PathTrail keys={keys} />}
       <h1 className={styles.title}>
         {atTop ? he.menu.mainMenu : chain[chain.length - 1]?.label}
@@ -274,17 +259,6 @@ const EditorScreen: React.FC<{ company: Company; line: PhoneLine }> = ({ company
           childCount={childCount}
           onConfirm={confirmDialog}
           onCancel={() => setConfirm(null)}
-        />
-      )}
-      {panel === 'line' && currentLine && (
-        <LineDetailsSheet
-          company={info}
-          line={currentLine}
-          onSaved={(updated) => {
-            setInfo(updated);
-            setPanel(null);
-          }}
-          onClose={() => setPanel(null)}
         />
       )}
       <Dialog open={leaving} title={he.editor.leaveTitle} onClose={() => setLeaving(false)}>

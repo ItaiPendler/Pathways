@@ -1,12 +1,13 @@
-import React, { useState } from 'react';
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+﻿import React, { useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import CompanyBadge from '../components/CompanyBadge';
 import CompanyDetailsSheet from '../components/CompanyDetailsSheet';
 import { LinkButton } from '../components/Button';
-import { ChevronIcon, MoreIcon, PlusIcon } from '../components/icons';
+import { ChevronIcon, PencilIcon, PlusIcon } from '../components/icons';
 import ScreenHeader from '../components/ScreenHeader';
+import LineDetailsSheet from '../components/LineDetailsSheet';
 import { he } from '../strings/he';
-import type { Company } from '../types';
+import type { Company, PhoneLine } from '../types';
 import CompanyGate from './CompanyGate';
 import styles from './pages.module.css';
 
@@ -14,11 +15,7 @@ const ChooseNumber: React.FC<{ company: Company }> = ({ company: loaded }) => {
   const navigate = useNavigate();
   const [company, setCompany] = useState(loaded);
   const [editing, setEditing] = useState(false);
-
-  // replace: so that going back from the menu returns home, not to this skipped screen.
-  if (company.lines.length === 1) {
-    return <Navigate replace to={`/c/${company.id}/${company.lines[0].id}`} />;
-  }
+  const [editingLine, setEditingLine] = useState<PhoneLine | null>(null);
 
   return (
     <div className={styles.page}>
@@ -27,13 +24,13 @@ const ChooseNumber: React.FC<{ company: Company }> = ({ company: loaded }) => {
         <CompanyBadge icon={company.icon} />
         <p className={styles.companyName}>{company.name}</p>
         <button type="button" className={`${styles.iconAction} ${styles.pushEnd}`} aria-label={he.editor.editCompany} onClick={() => setEditing(true)}>
-          <MoreIcon />
+          <PencilIcon />
         </button>
       </div>
       <h1 className={styles.title}>{he.chooseNumber.title}</h1>
       <ul className={styles.lineList}>
         {company.lines.map((line) => (
-          <li key={line.id}>
+          <li key={line.id} className={styles.lineItem}>
             <Link className={styles.lineCard} to={`/c/${company.id}/${line.id}`}>
               <span className={styles.lineText}>
                 <span className={styles.lineLabel}>{line.label}</span>
@@ -43,6 +40,9 @@ const ChooseNumber: React.FC<{ company: Company }> = ({ company: loaded }) => {
               </span>
               <ChevronIcon className={styles.lineChevron} />
             </Link>
+            <button type="button" className={styles.iconAction} aria-label={he.editor.editLine} onClick={() => setEditingLine(line)}>
+              <PencilIcon />
+            </button>
           </li>
         ))}
       </ul>
@@ -60,6 +60,17 @@ const ChooseNumber: React.FC<{ company: Company }> = ({ company: loaded }) => {
             setEditing(false);
           }}
           onClose={() => setEditing(false)}
+        />
+      )}
+      {editingLine && (
+        <LineDetailsSheet
+          company={company}
+          line={editingLine}
+          onSaved={(updated) => {
+            setCompany(updated);
+            setEditingLine(null);
+          }}
+          onClose={() => setEditingLine(null)}
         />
       )}
     </div>
