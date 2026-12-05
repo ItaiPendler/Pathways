@@ -74,9 +74,9 @@ describe('searchCompany', () => {
     expect(groups[0].isCurrent).toBe(true);
   });
 
-  it('searches notes too', () => {
+  it('does not search notes', () => {
     const withNote = [line('1', 'x', [{ ...node('1', 'שירות'), note: 'יבקשו תעודת זהות' }])];
-    expect(searchCompany(withNote, 'זהות')[0].results).toHaveLength(1);
+    expect(searchCompany(withNote, 'זהות')).toHaveLength(0);
   });
 
   it('returns nothing for an empty query or no match', () => {

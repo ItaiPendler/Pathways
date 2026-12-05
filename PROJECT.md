@@ -257,7 +257,7 @@ One full screen per menu level. Only what this level needs is on screen.
 ### 5.5 Search inside a company (screen "S1 · חיפוש בתפריט")
 
 - Typing in the search field on any menu level replaces the keypad with results. Clearing the field (X) brings the keypad back.
-- Searches option **labels and notes** across **all of the company's numbers**, at every depth.
+- Searches option **labels** (not notes) across **all of the company's numbers**, at every depth.
 - Results are grouped by number, each group under a heading with the number's label and number. **The current number comes first**, tagged "המספר הנוכחי".
 - Each result shows its label (matching text in bold with a lilac highlight), its path as lilac key chips (`2 ← 1`), and the menu it's in (e.g. "שוק ההון › פקודות").
 - Tapping a result opens the result screen, or the menu level if the option has a submenu.

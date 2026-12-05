@@ -100,7 +100,7 @@ const searchTree = (line: PhoneLine, query: string): SearchResult[] => {
   const visit = (level: MenuNode[], path: string[], parentLabels: string[]) => {
     for (const node of level) {
       const nodePath = [...path, node.key];
-      if (matchesQuery(node.label, query) || (node.note && matchesQuery(node.note, query))) {
+      if (matchesQuery(node.label, query)) {
         results.push({ lineId: line.id, node, path: nodePath, parentLabels });
       }
       visit(node.children, nodePath, [...parentLabels, node.label]);
@@ -110,7 +110,7 @@ const searchTree = (line: PhoneLine, query: string): SearchResult[] => {
   return results;
 };
 
-// Searches labels and notes across all numbers; the current number comes first.
+// Searches option labels (not notes) across all numbers; the current number comes first.
 export const searchCompany = (
   lines: readonly PhoneLine[],
   query: string,
