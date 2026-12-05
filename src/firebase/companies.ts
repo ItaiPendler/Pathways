@@ -1,6 +1,11 @@
-import { doc, getDoc } from 'firebase/firestore';
+import { collection, doc, getDoc, getDocs } from 'firebase/firestore';
 import type { Company } from '../types';
 import { firestore } from './index';
+
+export const getAllCompanies = async (): Promise<Company[]> => {
+  const snapshot = await getDocs(collection(firestore, 'companies'));
+  return snapshot.docs.map((d) => ({ ...d.data(), id: d.id }) as Company);
+};
 
 // Returns null when the company doesn't exist.
 export const getCompany = async (id: string): Promise<Company | null> => {

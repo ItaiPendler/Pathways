@@ -3,6 +3,15 @@ export const he = {
   home: {
     title: 'לאן מתקשרים?',
     addCompany: 'הוספת חברה',
+    searchPlaceholder: 'שם החברה, בעברית או באנגלית',
+    searchLabel: 'חיפוש חברה',
+    allCompanies: 'כל החברות',
+    results: 'תוצאות',
+    numbersCount: (count: number) => `${count} מספרים`,
+    noResults: 'לא מצאנו חברה כזו.',
+    noCompanies: 'עוד אין חברות באתר.',
+    missingCompany: 'לא מצאתם את החברה?',
+    addYourself: 'הוסיפו אותה בעצמכם',
   },
   common: {
     loading: 'טוענים…',
@@ -10,6 +19,7 @@ export const he = {
     about: 'אודות',
     back: 'חזרה',
     close: 'סגירה',
+    clear: 'ניקוי החיפוש',
   },
   keypad: {
     keyWithOption: (key: string, label: string) => `מקש ${key}, ${label}`,

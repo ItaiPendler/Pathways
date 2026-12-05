@@ -5,9 +5,9 @@ import ComponentsPage from './dev/ComponentsPage';
 import SeedPage from './dev/SeedPage';
 import { ensureAnonymousUser } from './firebase';
 import ChooseNumberPage from './pages/ChooseNumberPage';
+import HomePage from './pages/HomePage';
 import MenuPage from './pages/MenuPage';
 import NotFoundPage from './pages/NotFoundPage';
-import { he } from './strings/he';
 
 const App: React.FC = () => {
   useEffect(() => {
@@ -16,7 +16,7 @@ const App: React.FC = () => {
 
   return (
     <Routes>
-      <Route path="/" element={<h1>{he.home.title}</h1>} />
+      <Route path="/" element={<HomePage />} />
       <Route path="/c/:companyId" element={<ChooseNumberPage />} />
       <Route path="/c/:companyId/:lineId" element={<MenuPage />} />
       {import.meta.env.DEV && <Route path="/dev/seed" element={<SeedPage />} />}
