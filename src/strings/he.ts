@@ -66,6 +66,19 @@ export const he = {
     add: 'הוספת חברה',
   },
   retry: 'נסו שוב',
+  search: {
+    placeholder: 'חיפוש, למשל: ביטול כרטיס',
+    label: 'חיפוש בתפריט',
+    summary: (results: number, numbers: number) => {
+      const resultsText = results === 1 ? 'תוצאה אחת' : `${results} תוצאות`;
+      const numbersText = numbers === 1 ? 'במספר אחד' : `ב־${numbers} מספרים`;
+      return `${resultsText} ${numbersText}`;
+    },
+    current: 'המספר הנוכחי',
+    noResults: 'לא מצאנו כלום בתפריטים של החברה.',
+    notWhat: 'לא מה שחיפשתם?',
+    backToKeypad: 'חזרה למקשים',
+  },
   chooseNumber: {
     title: 'לאיזה מספר?',
     addNumber: 'הוספת מספר לחברה',

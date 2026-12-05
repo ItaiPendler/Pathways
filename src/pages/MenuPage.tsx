@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { AnchorButton, Button, LinkButton } from '../components/Button';
 import EmptyState from '../components/EmptyState';
 import { EmptyMenuIcon, PhoneIcon } from '../components/icons';
@@ -8,10 +8,13 @@ import NoteBox from '../components/NoteBox';
 import PathCard from '../components/PathCard';
 import PathTrail from '../components/PathTrail';
 import ScreenHeader from '../components/ScreenHeader';
+import SearchField from '../components/SearchField';
+import SearchResults from '../components/SearchResults';
 import { copyText } from '../lib/clipboard';
 import { buildDialLink } from '../lib/dial';
 import { formatPathForCopy, formatRelativeTime } from '../lib/format';
 import { decodePath, pathSearch } from '../lib/path';
+import { searchCompany } from '../lib/search';
 import { resolvePath } from '../lib/tree';
 import { he } from '../strings/he';
 import type { Company, PhoneLine } from '../types';
@@ -73,6 +76,16 @@ const LevelScreen: React.FC<
   const navigate = useNavigate();
   const urls = useLineUrls(props);
   const atTop = keys.length === 0;
+  const location = useLocation();
+  const [query, setQuery] = useState('');
+  const searching = query.trim() !== '';
+  const groups = useMemo(
+    () => (searching ? searchCompany(company.lines, query, line.id) : []),
+    [searching, company.lines, query, line.id]
+  );
+
+  // Opening a result (or going back) starts a fresh, unsearched screen.
+  useEffect(() => setQuery(''), [location.pathname, location.search]);
 
   return (
     <div className={styles.page}>
@@ -82,26 +95,44 @@ const LevelScreen: React.FC<
         onBack={() => navigate(atTop ? urls.exit : urls.level(keys.slice(0, -1)))}
         onClose={atTop ? undefined : () => navigate(urls.level([]))}
       />
-      {atTop ? (
+      {!searching && atTop && (
         <>
           <p className={styles.eyebrow}>{he.menu.startHere}</p>
           <h1 className={styles.title}>{he.menu.mainMenu}</h1>
         </>
-      ) : (
+      )}
+      {!searching && !atTop && (
         <>
           <PathTrail keys={keys} />
           <h1 className={styles.title}>{props.title}</h1>
         </>
       )}
-      <Keypad
-        mode="browse"
-        level={level}
-        onSelect={(key, node) => node && navigate(urls.level([...keys, key]))}
+      <SearchField
+        value={query}
+        onChange={setQuery}
+        placeholder={he.search.placeholder}
+        label={he.search.label}
       />
-      {!atTop && (
-        <AnchorButton variant="outline" href={buildDialLink(line.phoneNumber, keys)}>
-          {he.menu.dialUpToHere(keys.join(' · '))}
-        </AnchorButton>
+      {searching ? (
+        <SearchResults
+          companyId={company.id}
+          groups={groups}
+          query={query}
+          onBackToKeypad={() => setQuery('')}
+        />
+      ) : (
+        <>
+          <Keypad
+            mode="browse"
+            level={level}
+            onSelect={(key, node) => node && navigate(urls.level([...keys, key]))}
+          />
+          {!atTop && (
+            <AnchorButton variant="outline" href={buildDialLink(line.phoneNumber, keys)}>
+              {he.menu.dialUpToHere(keys.join(' · '))}
+            </AnchorButton>
+          )}
+        </>
       )}
     </div>
   );
