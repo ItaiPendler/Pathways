@@ -1,0 +1,66 @@
+:root {
+  --font-family: 'Rubik', system-ui, sans-serif;
+
+  --color-ink: #121212;
+  --color-page: #ffffff;
+  --color-surface: #f2f2f2;
+  --color-text-secondary: #5c5c5c;
+  --color-line: #d6d6d6;
+  --color-path: #ecbfff;
+  --color-danger: #b42318;
+  --color-danger-bg: #fdecea;
+  --color-notice-bg: #fff4d6;
+
+  --text-path-digits: 800 72px/1 var(--font-family);
+  --text-title: 800 36px/1.1 var(--font-family);
+  --text-keypad-digit: 700 30px/1 var(--font-family);
+  --text-sheet-title: 800 22px/1.2 var(--font-family);
+  --text-body: 400 17px/1.4 var(--font-family);
+  --text-body-strong: 700 17px/1.4 var(--font-family);
+  --text-secondary: 400 14px/1.4 var(--font-family);
+  --text-secondary-strong: 500 14px/1.4 var(--font-family);
+  --text-small: 400 13px/1.3 var(--font-family);
+  --text-small-strong: 700 13px/1.3 var(--font-family);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --screen-padding-top: var(--space-3);
+  --screen-padding-inline: 20px;
+  --screen-padding-bottom: 20px;
+  --block-gap: var(--space-4);
+  --keypad-gap: var(--space-3);
+
+  --radius-chip: 8px;
+  --radius-field: 14px;
+  --radius-card: 20px;
+  --radius-sheet: 28px;
+  --radius-pill: 999px;
+
+  --button-height: 56px;
+  --tap-target-min: 44px;
+  --key-height: 96px;
+  --app-max-width: 480px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font: var(--text-body);
+}
+
+#root {
+  max-width: var(--app-max-width);
+  min-height: 100vh;
+  margin-inline: auto;
+  padding: var(--screen-padding-top) var(--screen-padding-inline) var(--screen-padding-bottom);
+}

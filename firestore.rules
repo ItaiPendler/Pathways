@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidCompany() {
+      let data = request.resource.data;
+      return data.lastEditedBy == request.auth.uid
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 60
+        && data.icon in ['bank', 'insurance', 'health', 'electricity', 'cellular', 'internet', 'water', 'other']
+        && data.lines is list
+        && data.lines.size() >= 1
+        && data.lines.size() <= 10
+        && data.version is int;
+    }
+
+    match /companies/{companyId} {
+      allow read: if true;
+
+      allow create: if isSignedIn()
+        && isValidCompany()
+        && request.resource.data.version == 1;
+
+      // Numbers can't be removed, and version must go up.
+      allow update: if isSignedIn()
+        && isValidCompany()
+        && request.resource.data.version > resource.data.version
+        && request.resource.data.lines.size() >= resource.data.lines.size();
+
+      allow delete: if false;
+    }
+  }
+}
