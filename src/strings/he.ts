@@ -86,6 +86,7 @@ export const he = {
   menu: {
     startHere: 'מתחילים כאן',
     mainMenu: 'תפריט ראשי',
+    edit: 'משהו לא נכון? עריכת התפריט',
     dialUpToHere: (keys: string) => `לחייג עד כאן (${keys})`,
   },
   result: {

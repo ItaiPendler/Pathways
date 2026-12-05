@@ -132,6 +132,11 @@ const LevelScreen: React.FC<
               {he.menu.dialUpToHere(keys.join(' · '))}
             </AnchorButton>
           )}
+          <div className={styles.actions}>
+            <LinkButton variant="link" to={urls.edit(keys)}>
+              {he.menu.edit}
+            </LinkButton>
+          </div>
         </>
       )}
     </div>
