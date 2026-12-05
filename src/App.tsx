@@ -4,6 +4,7 @@ import CompaniesListPage from './dev/CompaniesListPage';
 import ComponentsPage from './dev/ComponentsPage';
 import SeedPage from './dev/SeedPage';
 import { ensureAnonymousUser } from './firebase';
+import AboutPage from './pages/AboutPage';
 import AddNumberPage from './pages/AddNumberPage';
 import ChooseNumberPage from './pages/ChooseNumberPage';
 import EditorPage from './pages/EditorPage';
@@ -20,6 +21,7 @@ const App: React.FC = () => {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
+      <Route path="/about" element={<AboutPage />} />
       <Route path="/new" element={<NewCompanyPage />} />
       <Route path="/c/:companyId" element={<ChooseNumberPage />} />
       <Route path="/c/:companyId/new-number" element={<AddNumberPage />} />
