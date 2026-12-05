@@ -1,11 +1,13 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import ScreenHeader from '../components/ScreenHeader';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { he } from '../strings/he';
 import styles from './pages.module.css';
 
 const AboutPage: React.FC = () => {
   const navigate = useNavigate();
+  useDocumentTitle(he.about.title);
 
   return (
     <div className={styles.page}>

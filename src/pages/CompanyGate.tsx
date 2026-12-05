@@ -1,6 +1,7 @@
 import React from 'react';
 import { Button } from '../components/Button';
 import { useCompany } from '../hooks/useCompany';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { he } from '../strings/he';
 import type { Company } from '../types';
 import NotFoundPage from './NotFoundPage';
@@ -14,6 +15,7 @@ interface CompanyGateProps {
 // Loads the company and shows the loading, error and not-found states for every page that needs it.
 const CompanyGate: React.FC<CompanyGateProps> = ({ companyId, children }) => {
   const { state, retry } = useCompany(companyId);
+  useDocumentTitle(state.status === 'ready' ? state.company?.name : undefined);
 
   if (state.status === 'loading') {
     return (
