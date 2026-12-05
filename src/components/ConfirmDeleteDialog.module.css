@@ -1,0 +1,11 @@
+.text {
+  margin: 0;
+  font: var(--text-body);
+  color: var(--color-text-secondary);
+}
+
+.note {
+  margin: 0;
+  font: var(--text-secondary);
+  color: var(--color-text-secondary);
+}

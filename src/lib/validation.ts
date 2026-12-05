@@ -44,6 +44,11 @@ export const validateCompanyName = (name: string) => validateText(name, COMPANY_
 
 export const validateLineLabel = (label: string) => validateText(label, LINE_LABEL_MAX);
 
+export const validateOptionLabel = (label: string) => validateText(label, LABEL_MAX);
+
+export const validateOptionNote = (note: string): ValidationCode | null =>
+  note.trim().length > NOTE_MAX ? 'too_long' : null;
+
 export const validatePhoneNumber = (phoneNumber: string): ValidationCode | null => {
   if (phoneNumber.trim().length === 0) return 'required';
   if (!/^[0-9*+\- ]+$/.test(phoneNumber)) return 'invalid_chars';

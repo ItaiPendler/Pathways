@@ -74,6 +74,36 @@
   font: var(--text-secondary-strong);
 }
 
+.banner {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-field);
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+  font: var(--text-secondary-strong);
+}
+
+.editorBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+
+.unsaved {
+  margin: 0;
+  font: var(--text-body);
+  color: var(--color-text-secondary);
+}
+
+.dialogText {
+  margin: 0;
+  font: var(--text-body);
+  color: var(--color-text-secondary);
+}
+
 .companyRow {
   display: flex;
   align-items: center;

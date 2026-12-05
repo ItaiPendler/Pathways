@@ -1,7 +1,7 @@
 import { collection, doc, getDoc, getDocs, setDoc, Timestamp } from 'firebase/firestore';
 import { MAX_LINES_PER_COMPANY } from '../config/limits';
-import { isDuplicatePhoneNumber } from '../lib/validation';
-import type { Company, CompanyIcon, PhoneLine } from '../types';
+import { isDuplicatePhoneNumber, wouldWipeMenu } from '../lib/validation';
+import type { Company, CompanyIcon, MenuNode, PhoneLine } from '../types';
 import { ensureAnonymousUser, firestore } from './index';
 
 export const getAllCompanies = async (): Promise<Company[]> => {
@@ -72,6 +72,24 @@ export const createCompany = async (
   };
   await setDoc(ref, toDocument(company));
   return { companyId: ref.id, lineId: line.id };
+};
+
+// Reads the latest copy first and replaces only this number's menu, so other edits aren't lost.
+export const saveLineTree = async (
+  companyId: string,
+  lineId: string,
+  tree: MenuNode[]
+): Promise<void> => {
+  const current = await getCompany(companyId);
+  const line = current?.lines.find((candidate) => candidate.id === lineId);
+  if (!current || !line) throw new Error('Number not found');
+  if (wouldWipeMenu(line.tree, tree)) throw new Error('Menu can not be emptied');
+  await saveCompany({
+    ...current,
+    lines: current.lines.map((candidate) =>
+      candidate.id === lineId ? { ...candidate, tree, updatedAt: Timestamp.now() } : candidate
+    ),
+  });
 };
 
 // Reads the latest copy first, so a number added by someone else a moment ago isn't lost.

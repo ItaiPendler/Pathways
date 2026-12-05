@@ -9,6 +9,7 @@ interface TextFieldProps {
   placeholder?: string;
   error?: string;
   ltr?: boolean; // for English names and phone numbers
+  multiline?: boolean;
   inputMode?: React.HTMLAttributes<HTMLInputElement>['inputMode'];
   autoFocus?: boolean;
 }
@@ -21,11 +22,13 @@ const TextField: React.FC<TextFieldProps> = ({
   placeholder,
   error,
   ltr,
+  multiline,
   inputMode,
   autoFocus,
 }) => {
   const id = useId();
   const errorId = `${id}-error`;
+  const className = `${styles.input} ${multiline ? styles.multiline : ''} ${error ? styles.invalid : ''}`;
 
   return (
     <div className={styles.field}>
@@ -33,19 +36,34 @@ const TextField: React.FC<TextFieldProps> = ({
         {label}
         {optionalLabel && <span className={styles.optional}> {optionalLabel}</span>}
       </label>
-      <input
-        id={id}
-        className={`${styles.input} ${error ? styles.invalid : ''}`}
-        value={value}
-        placeholder={placeholder}
-        dir={ltr ? 'ltr' : undefined}
-        inputMode={inputMode}
-        autoFocus={autoFocus}
-        autoComplete="off"
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? errorId : undefined}
-        onChange={(event) => onChange(event.target.value)}
-      />
+      {multiline ? (
+        <textarea
+          id={id}
+          className={className}
+          value={value}
+          placeholder={placeholder}
+          dir={ltr ? 'ltr' : undefined}
+          rows={3}
+          autoFocus={autoFocus}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
+          onChange={(event) => onChange(event.target.value)}
+        />
+      ) : (
+        <input
+          id={id}
+          className={className}
+          value={value}
+          placeholder={placeholder}
+          dir={ltr ? 'ltr' : undefined}
+          inputMode={inputMode}
+          autoFocus={autoFocus}
+          autoComplete="off"
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
+          onChange={(event) => onChange(event.target.value)}
+        />
+      )}
       {error && (
         <p id={errorId} className={styles.error}>
           {error}

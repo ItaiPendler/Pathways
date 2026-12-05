@@ -27,6 +27,12 @@
   color: var(--color-text-secondary);
 }
 
+.multiline {
+  min-height: var(--key-height);
+  padding-block: var(--space-3);
+  resize: none;
+}
+
 .input:focus {
   border-color: var(--color-ink);
   outline: none;

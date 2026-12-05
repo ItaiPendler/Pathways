@@ -6,6 +6,7 @@ import SeedPage from './dev/SeedPage';
 import { ensureAnonymousUser } from './firebase';
 import AddNumberPage from './pages/AddNumberPage';
 import ChooseNumberPage from './pages/ChooseNumberPage';
+import EditorPage from './pages/EditorPage';
 import NewCompanyPage from './pages/NewCompanyPage';
 import HomePage from './pages/HomePage';
 import MenuPage from './pages/MenuPage';
@@ -22,6 +23,7 @@ const App: React.FC = () => {
       <Route path="/new" element={<NewCompanyPage />} />
       <Route path="/c/:companyId" element={<ChooseNumberPage />} />
       <Route path="/c/:companyId/new-number" element={<AddNumberPage />} />
+      <Route path="/c/:companyId/:lineId/edit" element={<EditorPage />} />
       <Route path="/c/:companyId/:lineId" element={<MenuPage />} />
       {import.meta.env.DEV && <Route path="/dev/seed" element={<SeedPage />} />}
       {import.meta.env.DEV && <Route path="/dev/components" element={<ComponentsPage />} />}
