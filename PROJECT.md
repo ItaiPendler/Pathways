@@ -94,7 +94,7 @@ export type NodeAfter =
 // A single option in a phone menu.
 export interface MenuNode {
   id: string;            // stable unique id (crypto.randomUUID())
-  key: string;           // what to press: "0"-"9", "*", or "#"
+  key: string;           // what to press: "0"-"9", "*", or "#". "*" and "#" are ordinary keys: no special "back" behavior (going back is the back arrow's job)
   label: string;         // what this option is, in Hebrew, e.g. "כרטיסי אשראי"
   note?: string;         // optional, e.g. "יבקשו להקיש תעודת זהות ואחריו #"
   after: NodeAfter;
