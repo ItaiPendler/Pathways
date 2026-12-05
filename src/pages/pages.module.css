@@ -56,6 +56,24 @@
   list-style: none;
 }
 
+.form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--block-gap);
+}
+
+.formActions {
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+
+.formError {
+  margin: 0;
+  color: var(--color-danger);
+  font: var(--text-secondary-strong);
+}
+
 .companyRow {
   display: flex;
   align-items: center;

@@ -6,9 +6,30 @@ import {
   isDuplicatePhoneNumber,
   validateCompanyName,
   validatePhoneNumber,
+  validateLineInput,
   validateTree,
   wouldWipeMenu,
 } from './validation';
+
+describe('validateLineInput', () => {
+  it('returns no errors for a good number and label', () => {
+    expect(validateLineInput({ phoneNumber: '*1234', label: 'עסקים' })).toEqual({});
+  });
+
+  it('reports each bad field', () => {
+    expect(validateLineInput({ phoneNumber: 'abc', label: ' ' })).toEqual({
+      phoneNumber: 'invalid_chars',
+      label: 'required',
+    });
+  });
+
+  it('rejects a number the company already has', () => {
+    const existing = [{ id: 'a', phoneNumber: '03-1234567' }];
+    expect(validateLineInput({ phoneNumber: '031234567', label: 'x' }, existing)).toEqual({
+      phoneNumber: 'duplicate',
+    });
+  });
+});
 
 describe('text and phone validation', () => {
   it('validates company names', () => {

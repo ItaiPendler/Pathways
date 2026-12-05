@@ -1,0 +1,26 @@
+.notice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-field);
+  background: var(--color-notice-bg);
+  color: var(--color-ink);
+  font: var(--text-secondary);
+  text-decoration: none;
+}
+
+.notice:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.icon {
+  flex: none;
+  width: var(--space-6);
+  height: var(--space-6);
+}
+
+.text {
+  flex: 1;
+}

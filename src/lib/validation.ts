@@ -68,6 +68,25 @@ export const isDuplicatePhoneNumber = (
 export const validateLinesCount = (count: number): ValidationCode | null =>
   count > MAX_LINES_PER_COMPANY ? 'too_many_lines' : null;
 
+export interface LineInputErrors {
+  phoneNumber?: ValidationCode;
+  label?: ValidationCode;
+}
+
+// `existingLines` are the company's other numbers, used for the duplicate check.
+export const validateLineInput = (
+  input: { phoneNumber: string; label: string },
+  existingLines: readonly Pick<PhoneLine, 'id' | 'phoneNumber'>[] = []
+): LineInputErrors => {
+  const errors: LineInputErrors = {};
+  const phoneError = validatePhoneNumber(input.phoneNumber);
+  if (phoneError) errors.phoneNumber = phoneError;
+  else if (isDuplicatePhoneNumber(input.phoneNumber, existingLines)) errors.phoneNumber = 'duplicate';
+  const labelError = validateLineLabel(input.label);
+  if (labelError) errors.label = labelError;
+  return errors;
+};
+
 export const validateTree = (tree: MenuNode[]): TreeError[] => {
   const errors: TreeError[] = [];
 
